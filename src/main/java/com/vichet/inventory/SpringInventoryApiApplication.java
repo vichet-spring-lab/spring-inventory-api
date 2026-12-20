@@ -1,25 +1,21 @@
 package com.vichet.inventory;
 
+import javax.sql.DataSource;
+
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ConfigurableApplicationContext;
+
+import com.zaxxer.hikari.HikariDataSource;
 
 @SpringBootApplication
 public class SpringInventoryApiApplication {
 
 	public static void main(String[] args) {
 		
-		SpringApplication app = new SpringApplication(SpringInventoryApiApplication.class);
-		
-		app.setAdditionalProfiles("prod");
-		ConfigurableApplicationContext context = app.run(args);
-		
-		
-		
-		for(String name:context.getBeanDefinitionNames()) {
-			if(name.contains("org.")) continue;
-			System.out.println(name);
-		}
+		ConfigurableApplicationContext context= SpringApplication.run(SpringInventoryApiApplication.class, args);
+	      
+	        
 
 		
 	}
